@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Betting Dashboard</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #111827;
+      --accent: #22c55e;
+      --danger: #ef4444;
+      --muted: #9ca3af;
+      --text: #e5e7eb;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Inter", sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      color: var(--text);
+    }
+
+    header {
+      padding: 20px 40px;
+      border-bottom: 1px solid #1f2933;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .role-toggle {
+      background: var(--card);
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .role-toggle button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      padding: 8px 14px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .role-toggle .active {
+      background: var(--accent);
+      color: #022c22;
+      border-radius: 6px;
+    }
+
+    main {
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+
+    .card h2 {
+      margin-top: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .match {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 1px solid #1f2933;
+    }
+
+    .match:last-child {
+      border-bottom: none;
+    }
+
+    .odds {
+      display: flex;
+      gap: 14px;
+    }
+
+    .odd {
+      background: #020617;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 600;
+      min-width: 90px;
+      text-align: center;
+    }
+
+    .odd span {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .bet-box {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+
+    input, select {
+      background: #020617;
+      border: 1px solid #1f2933;
+      color: var(--text);
+      padding: 10px;
+      border-radius: 8px;
+      width: 100%;
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #022c22;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button.danger {
+      background: var(--danger);
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      color: white;
+      cursor: pointer;
+    }
+
+    .admin-actions {
+      display: none;
+      margin-top: 16px;
+      gap: 10px;
+    }
+
+    .admin .admin-actions {
+      display: flex;
+    }
+
+    footer {
+      padding: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ Live Betting Dashboard</h1>
+  <div class="role-toggle">
+    <button id="guestBtn" class="active">Guest</button>
+    <button id="adminBtn">Admin</button>
+  </div>
+</header>
+
+<main id="app">
+
+  <!-- LIVE MATCHES -->
+  <div class="card">
+    <h2>Live Matches</h2>
+
+    <div class="match">
+      <div>
+        <strong>Team A vs Team B</strong><br>
+        <small class="muted">Total Pool: $40 | Admin Cut: 20%</small>
+      </div>
+
+      <div class="odds">
+        <div class="odd">
+          1 : 1.28
+          <span>Team A</span>
+        </div>
+        <div class="odd">
+          1 : 2.67
+          <span>Team B</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="bet-box">
+      <select>
+        <option>Team A</option>
+        <option>Team B</option>
+      </select>
+      <input type="number" value="5" />
+      <button class="primary">Place Bet</button>
+    </div>
+
+    <div class="admin-actions">
+      <button class="danger">Lock Match</button>
+      <button class="primary">Settle</button>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <div class="card">
+    <h2>Match Summary</h2>
+    <p>Total Pool: <strong>$40</strong></p>
+    <p>Admin Profit: <strong>$8</strong></p>
+    <p>Winning Pool: <strong>$32</strong></p>
+
+    <hr style="border-color:#1f2933">
+
+    <h3>System Status</h3>
+    <p style="color:var(--accent)">● Live</p>
+  </div>
+
+</main>
+
+<footer>
+  © 2026 Betting Platform • Admin-controlled • Real-time odds
+</footer>
+
+<script>
+  const app = document.getElementById("app");
+  const guestBtn = document.getElementById("guestBtn");
+  const adminBtn = document.getElementById("adminBtn");
+
+  guestBtn.onclick = () => {
+    app.classList.remove("admin");
+    guestBtn.classList.add("active");
+    adminBtn.classList.remove("active");
+  };
+
+  adminBtn.onclick = () => {
+    app.classList.add("admin");
+    adminBtn.classList.add("active");
+    guestBtn.classList.remove("active");
+  };
+</script>
+
+</body>
+</html>
